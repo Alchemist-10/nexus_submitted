@@ -1,0 +1,215 @@
+.drafting-region {
+  position: relative;
+  isolation: isolate;
+}
+
+.cursor-drafting {
+  --drafting-gutter: clamp(10px, 2vw, 28px);
+  --drafting-line: color-mix(in srgb, var(--burgundy) 26%, transparent);
+  --drafting-point: color-mix(in srgb, var(--burgundy) 48%, transparent);
+  --drafting-wash: color-mix(in srgb, var(--burgundy) 9%, transparent);
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--drafting-gutter));
+  overflow: clip;
+  pointer-events: none;
+}
+
+.drafting-scene {
+  --drafting-x: 0px;
+  --drafting-y: 0px;
+  position: relative;
+  height: 100%;
+}
+
+.drafting-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle,
+      var(--drafting-line) 0.75px,
+      transparent 1.25px
+    )
+    center / 23px 23px;
+  mask-image: radial-gradient(ellipse at 80% 52%, #000, transparent 58%);
+}
+
+.cursor-drafting--hero .drafting-scene {
+  background: radial-gradient(
+    ellipse at 84% 53%,
+    var(--drafting-wash),
+    transparent 56%
+  );
+  mask-image: linear-gradient(90deg, transparent 35%, #000 65%);
+}
+
+.drafting-parallax {
+  translate: calc(var(--drafting-x) * var(--drafting-depth))
+    calc(var(--drafting-y) * var(--drafting-depth));
+  transition: translate 440ms cubic-bezier(0.19, 0.7, 0.28, 1);
+}
+
+.drafting-contours {
+  --drafting-depth: 0.31;
+  position: absolute;
+  top: 53%;
+  right: -15%;
+  width: clamp(400px, 72%, 820px);
+  aspect-ratio: 1.31;
+  transform: translateY(-50%) rotate(-20deg);
+}
+
+.drafting-contours > span {
+  --ring: 0;
+  position: absolute;
+  inset: calc(7% + var(--ring) * 6%) calc(2% + var(--ring) * 4%);
+  border: 1px solid var(--drafting-line);
+  border-radius: 59% 41% 45% 55% / 47% 56% 44% 53%;
+  transform: translate(calc(var(--ring) * 6px), calc(var(--ring) * -1.5px));
+}
+
+.drafting-contours > :nth-child(2) {
+  --ring: 1;
+}
+.drafting-contours > :nth-child(3) {
+  --ring: 2;
+}
+.drafting-contours > :nth-child(4) {
+  --ring: 3;
+}
+.drafting-contours > :nth-child(5) {
+  --ring: 4;
+}
+
+.drafting-mark {
+  position: absolute;
+  display: block;
+  border: 1px solid var(--drafting-point);
+}
+
+.drafting-ring {
+  --drafting-depth: 0.86;
+  top: 16%;
+  left: 61%;
+  width: clamp(32px, 5vw, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 60%, var(--drafting-wash));
+}
+
+.drafting-diamond {
+  --drafting-depth: 1.22;
+  top: 14%;
+  right: 7%;
+  width: clamp(27px, 4vw, 49px);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  rotate: 27deg;
+  background: linear-gradient(140deg, var(--drafting-wash), transparent);
+}
+
+.drafting-pill {
+  --drafting-depth: 0.66;
+  bottom: 14%;
+  left: 56%;
+  width: clamp(31px, 4.8vw, 52px);
+  height: 17px;
+  border-radius: 999px;
+  rotate: -23deg;
+}
+
+.drafting-dot {
+  --drafting-depth: 1.04;
+  right: 5%;
+  bottom: 22%;
+  width: 10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--drafting-wash);
+}
+
+.drafting-bracket {
+  --drafting-depth: 0.61;
+  top: 18%;
+  right: 25%;
+  width: 19px;
+  height: 19px;
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 5px;
+  rotate: 12deg;
+}
+
+/* Keep one bounded scene alongside the scrolling posts. */
+.cursor-drafting--feed .drafting-scene {
+  position: sticky;
+  top: 82px;
+  height: min(100%, clamp(355px, 68svh, 650px));
+  background:
+    radial-gradient(ellipse at 0% 65%, var(--drafting-wash), transparent 28%),
+    radial-gradient(ellipse at 100% 22%, var(--drafting-wash), transparent 39%);
+}
+
+.cursor-drafting--feed .drafting-scene::before {
+  mask-image:
+    radial-gradient(ellipse at 3% 60%, #000, transparent 31%),
+    radial-gradient(ellipse at 98% 30%, #000, transparent 42%);
+}
+
+.cursor-drafting--feed .drafting-contours {
+  top: 40%;
+  right: -22%;
+  width: clamp(390px, 54%, 740px);
+  mask-image: linear-gradient(90deg, transparent, #000 38%);
+}
+
+.cursor-drafting--feed .drafting-ring {
+  top: 53%;
+  left: 3%;
+}
+
+.cursor-drafting--feed .drafting-diamond {
+  top: 9%;
+  right: 4%;
+}
+
+.cursor-drafting--feed .drafting-pill {
+  bottom: 15%;
+  left: 6%;
+}
+
+.cursor-drafting--feed .drafting-dot {
+  right: 4%;
+  bottom: 18%;
+}
+
+.cursor-drafting--feed .drafting-bracket {
+  top: 3%;
+  right: 18%;
+}
+
+@media (max-width: 760px) {
+  .cursor-drafting {
+    opacity: 0.75;
+  }
+
+  .cursor-drafting--hero .drafting-scene {
+    mask-image: linear-gradient(90deg, transparent 22%, #000 76%);
+  }
+
+  .drafting-contours,
+  .cursor-drafting--feed .drafting-contours {
+    right: -54%;
+  }
+
+  .cursor-drafting--feed .drafting-scene {
+    top: 115px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drafting-parallax {
+    translate: none;
+    transition: none;
+  }
+}

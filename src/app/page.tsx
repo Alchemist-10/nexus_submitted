@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
+import { CursorDrafting } from "@/components/cursor-drafting";
 import { FeedPostActions } from "@/components/feed-post-actions";
 import { HomeSessionPreview } from "@/components/home-session-preview";
 import { StudioIllustration } from "@/components/studio-illustration";
@@ -25,6 +26,7 @@ import {
 import { loadFeed } from "@/features/community/queries";
 import { categories, topics, type Topic } from "@/features/community/shared";
 import { normalizeSearch } from "@/features/community/search";
+import "./community-drafting.css";
 export default async function CommunityPage({
   searchParams,
 }: {
@@ -64,8 +66,9 @@ export default async function CommunityPage({
       className={`shell community-shell ${profile ? "signed-in-community" : "guest-community"}`}
     >
       <section
-        className={`studio-hero ${profile ? "studio-hero-personal" : ""}`}
+        className={`studio-hero drafting-region ${profile ? "studio-hero-personal" : ""}`}
       >
+        <CursorDrafting variant="hero" />
         <div className="studio-hero-copy">
           <span className="eyebrow">
             01 / THE LEARNING STUDIO
@@ -106,7 +109,8 @@ export default async function CommunityPage({
         <span>A little guidance goes a long way.</span>
         <span>CODING / PROJECTS / ACADEMICS / CAREERS</span>
       </div>
-      <div className="feed-layout">
+      <div className="feed-layout drafting-region">
+        <CursorDrafting variant="feed" />
         <aside className="feed-sidebar">
           {profile && (
             <Link className="my-profile-card" href="/profile">
@@ -326,7 +330,12 @@ export default async function CommunityPage({
                   </span>
                 </div>
                 <h3>
-                  <Link href={`/posts/${post.id}`}>{post.title}</Link>
+                  <Link
+                    className="feed-card-title-link"
+                    href={`/posts/${post.id}`}
+                  >
+                    {post.title}
+                  </Link>
                 </h3>
                 <p className="feed-excerpt">{post.stuck_on}</p>
                 <div className="tags">

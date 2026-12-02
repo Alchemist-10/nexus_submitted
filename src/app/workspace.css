@@ -816,6 +816,7 @@ body {
 }
 .feed-card {
   position: relative;
+  isolation: isolate;
   counter-increment: working-note;
   background: var(--white);
   padding: 21px 23px;
@@ -845,6 +846,17 @@ body {
   letter-spacing: -0.3px;
   margin: 13px 0 8px;
   font-weight: 400;
+}
+/* Stretch the title link over the card while keeping other controls clickable. */
+.feed-card-title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.feed-card :is(a:not(.feed-card-title-link), button) {
+  position: relative;
+  z-index: 2;
 }
 .post-meta {
   font-size: 12px;

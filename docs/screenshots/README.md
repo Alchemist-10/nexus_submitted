@@ -1,13 +1,13 @@
 # Product screenshots
 
-Captured on **25 November 2026** from the [deployed Nexus application](https://nexus-mentorship-akshay-vss-projects.vercel.app).
+Captured from the [deployed Nexus application](https://nexus-mentorship-akshay-vss-projects.vercel.app). The dark Community view was refreshed on **2 December 2026**. The other screenshots were captured on **25 November 2026**.
 
-The browser viewport was 1440 × 1000 CSS pixels. Desktop screenshots use a device scale factor of 2 and are 2880 physical pixels wide. The light-mode meeting-ticket close-up uses a scale factor of 3 and is a browser element capture of the existing completed-session card, 2940 × 945 pixels. All images are lossless PNGs. Longer feature pages use full-page captures; community images preserve the viewport composition.
+Desktop screenshots use a 1440 × 1000 CSS pixel viewport and a device scale factor of 2. The refreshed dark Community view uses a 1440 × 1200 viewport at the same scale to show a complete post card with the cursor-reactive artwork. The light-mode meeting-ticket close-up uses a scale factor of 3 and is a browser element capture of the existing completed-session card, 2940 × 945 pixels. All images are lossless PNGs. Longer feature pages use full-page captures; community images preserve the viewport composition.
 
 | Image                                                  | Resolution  | Feature                                                                           | Source                                                          |
 | ------------------------------------------------------ | ----------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | [community-light.png](community-light.png)             | 2880 × 2000 | Community workspace, light theme                                                  | Public home page                                                |
-| [community-dark.png](community-dark.png)               | 2880 × 2000 | Community workspace, dark theme                                                   | Public home page                                                |
+| [community-dark.png](community-dark.png)               | 2880 × 2400 | Dark Community feed with cursor-reactive shapes and contour lines                 | Public home page                                                |
 | [question-and-mentors.png](question-and-mentors.png)   | 2880 × 4198 | Image post, accepted answer, and mentor recommendations                           | Public sample learning request                                  |
 | [mentor-discovery.png](mentor-discovery.png)           | 2880 × 2832 | Expertise filters, ratings, and follow-up pricing                                 | Public mentor directory                                         |
 | [mentor-profile.png](mentor-profile.png)               | 2880 × 2000 | Expertise, bio, rating, and booking availability                                  | Sample mentor profile, viewed as the sample student             |

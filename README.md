@@ -32,12 +32,9 @@ Each student receives **one free introductory call per mentor**. Completing that
 
 Captured from the deployed application in high resolution: **2880px-wide desktop views** and a **2940px-wide meeting-ticket close-up**. The private views use a sample student account; session, payment, and rating records are portfolio test data. [Capture details](docs/screenshots/README.md).
 
-**Community workspace** — share a learning request, explore engineering topics, search the feed, and find someone to work through the problem with.
+**Community workspace · dark mode** — floating shapes and contour lines follow the cursor above and alongside the searchable feed, post cards, and mentor discovery panel.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/community-dark.png">
-  <img src="docs/screenshots/community-light.png" alt="Nexus community workspace with engineering topics, searchable learning requests, and mentor discovery" width="1440">
-</picture>
+[![Dark-mode Nexus Community page with floating rings, geometric shapes, and contour lines framing the hero and learning requests](docs/screenshots/community-dark.png)](docs/screenshots/community-dark.png)
 
 [Light mode · full resolution](docs/screenshots/community-light.png) · [Dark mode · full resolution](docs/screenshots/community-dark.png)
 

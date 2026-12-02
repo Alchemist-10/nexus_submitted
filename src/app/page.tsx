@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { CursorDrafting } from "@/components/cursor-drafting";
 import { FeedPostActions } from "@/components/feed-post-actions";
+import { FeedSortTabs } from "@/components/feed-sort-tabs";
 import { HomeSessionPreview } from "@/components/home-session-preview";
 import { StudioIllustration } from "@/components/studio-illustration";
 import { MentorRating } from "@/components/mentor-rating";
@@ -247,24 +248,22 @@ export default async function CommunityPage({
               Search
             </button>
           </form>
-          <nav className="feed-tabs" aria-label="Sort learning requests">
-            {[
+          <FeedSortTabs
+            active={
+              filters.sort === "top" || filters.sort === "unanswered"
+                ? filters.sort
+                : "latest"
+            }
+            items={[
               ["latest", "Latest"],
               ["top", "Top"],
               ["unanswered", "Unanswered"],
-            ].map(([id, label]) => (
-              <Link
-                aria-current={
-                  (filters.sort || "latest") === id ? "page" : undefined
-                }
-                className={(filters.sort || "latest") === id ? "active" : ""}
-                href={url({ sort: id, page: "1" })}
-                key={id}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
+            ].map(([id, label]) => ({
+              id,
+              label,
+              href: url({ sort: id, page: "1" }),
+            }))}
+          />
           {(search || filters.topic || filters.category) && (
             <div className="search-summary" role="status">
               <span>

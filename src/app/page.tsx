@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Compass, MessageSquareText, Video } from "lucide-react";
 import {
   LandingHero,
-  LandingJourneyStep,
+  LandingJourney,
   LandingMotion,
   LandingTicket,
 } from "@/components/landing-motion";
@@ -12,19 +12,19 @@ import "./landing.css";
 
 const steps = [
   {
-    icon: MessageSquareText,
+    icon: <MessageSquareText size={40} strokeWidth={1.35} />,
     title: "Share where you’re stuck",
     description:
       "Show what you’ve tried. Add a code snippet, a screenshot, or the exact part of the problem that isn’t clicking.",
   },
   {
-    icon: Compass,
+    icon: <Compass size={40} strokeWidth={1.35} />,
     title: "Find the right mentor",
     description:
       "See mentors who know the topic. Browse their expertise, answers, and session ratings before choosing someone.",
   },
   {
-    icon: Video,
+    icon: <Video size={40} strokeWidth={1.35} />,
     title: "Talk it through",
     description:
       "Pick an available time for a one-to-one video call. Your first introduction with each mentor is free.",
@@ -86,22 +86,7 @@ export default function LandingPage() {
           </div>
         </LandingHero>
 
-        <section
-          className="shell landing-guide"
-          aria-labelledby="landing-guide-title"
-        >
-          <h2 id="landing-guide-title">From question to conversation.</h2>
-          <ol className="landing-steps" role="list">
-            {steps.map(({ icon: Icon, title, description }) => (
-              <LandingJourneyStep
-                key={title}
-                icon={<Icon size={40} strokeWidth={1.35} aria-hidden="true" />}
-                title={title}
-                description={description}
-              />
-            ))}
-          </ol>
-        </section>
+        <LandingJourney steps={steps} />
 
         <section
           className="shell landing-session"

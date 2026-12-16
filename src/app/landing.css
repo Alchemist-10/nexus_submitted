@@ -145,17 +145,13 @@
 }
 
 .landing-guide {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: start;
-  gap: clamp(36px, 8vw, 130px);
   padding-block: clamp(44px, 7vw, 84px);
 }
 
-.landing-guide > h2 {
-  position: sticky;
-  top: clamp(116px, 22svh, 205px);
-  max-width: 12ch;
+.landing-guide-stage {
+  display: grid;
+  justify-items: center;
+  text-align: center;
 }
 
 .landing .landing-guide h2,
@@ -166,27 +162,26 @@
 }
 
 .landing-steps {
-  margin: 0;
+  display: grid;
+  width: 100%;
+  max-width: 680px;
+  margin: 26px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .landing-step {
   display: grid;
-  align-items: center;
-  min-block-size: clamp(320px, 60svh, 570px);
-  padding-block: clamp(24px, 4vw, 58px);
+  justify-items: center;
+  gap: 14px;
+  padding: clamp(26px, 4vw, 48px) 16px;
   border-top: 1px solid var(--line);
-}
-
-.landing-step:last-child {
-  border-bottom: 1px solid var(--line);
 }
 
 .landing-step-mark {
   display: grid;
   place-items: center;
-  width: 84px;
+  width: clamp(62px, 9vmin, 88px);
   aspect-ratio: 1;
   border: 1px solid color-mix(in srgb, var(--burgundy) 42%, transparent);
   border-radius: 50%;
@@ -194,28 +189,95 @@
   color: var(--burgundy);
 }
 
-.landing-step-rule {
-  display: block;
-  width: 65px;
-  height: 1px;
-  margin-block: 19px 26px;
-  background: var(--burgundy);
-  transform-origin: left center;
-}
-
-.landing .landing-steps h3 {
-  max-width: 19ch;
-  margin: 0 0 13px;
-  font-size: clamp(2rem, 3.8vw, 3.5rem);
+.landing .landing-step h3 {
+  margin: 0;
+  font-size: clamp(2rem, 5.2vw, 4.3rem);
   letter-spacing: -0.046em;
-  text-wrap: initial;
 }
 
-.landing-steps p {
-  max-width: 44ch;
+.landing-step p {
+  max-width: 47ch;
   margin: 0;
   color: var(--muted);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
+}
+
+.landing-guide[data-pinned] {
+  min-block-size: calc(100dvh + 174svh);
+  padding-block: 0;
+}
+
+.landing-guide[data-pinned] .landing-guide-stage {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  block-size: 100dvh;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  padding-block-start: 44px;
+}
+
+.landing-guide[data-pinned] .landing-guide-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 14% 0;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--soft) 86%, var(--paper)),
+    transparent 69%
+  );
+  pointer-events: none;
+}
+
+.landing-guide[data-pinned] h2 {
+  align-self: end;
+  margin-bottom: clamp(10px, 3svh, 30px);
+  color: var(--burgundy);
+  font-size: clamp(1.05rem, 2.6vw, 1.6rem);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.landing-guide[data-pinned] .landing-steps {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.landing-step-screen {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: min(100%, 660px);
+  min-block-size: clamp(220px, 40svh, 330px);
+}
+
+.landing-step-current {
+  gap: clamp(10px, 2svh, 18px);
+  padding: 8px;
+  border: 0;
+}
+
+.landing-step-position {
+  display: flex;
+  align-self: start;
+  gap: 7px;
+  margin-top: clamp(12px, 3svh, 26px);
+}
+
+.landing-step-position span {
+  width: 22px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.landing-step-position [data-current] {
+  background: var(--burgundy);
 }
 
 .landing-session {
@@ -269,22 +331,8 @@
     font-size: clamp(2.75rem, 11.5vw, 4.65rem);
   }
 
-  .landing-guide,
   .landing-session {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .landing-guide > h2 {
-    position: static;
-    max-width: 17ch;
-  }
-
-  .landing-step {
-    min-block-size: clamp(275px, 52svh, 430px);
-  }
-
-  .landing-step-mark {
-    width: 70px;
   }
 }
 
@@ -294,18 +342,8 @@
   }
 
   .landing .landing-preview,
-  .landing .landing-reveal,
-  .landing-step-scene > * {
+  .landing .landing-reveal {
     transform: none !important;
     opacity: 1 !important;
-  }
-
-  .landing-step {
-    min-block-size: auto;
-    padding-block: 32px;
-  }
-
-  .landing-guide > h2 {
-    position: static;
   }
 }

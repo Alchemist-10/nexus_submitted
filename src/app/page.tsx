@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Compass, MessageSquareText, Video } from "lucide-react";
 import {
   LandingHero,
+  LandingJourneyStep,
   LandingMotion,
-  LandingReveal,
+  LandingTicket,
 } from "@/components/landing-motion";
 import "./community-drafting.css";
 import "./landing.css";
@@ -90,13 +91,14 @@ export default function LandingPage() {
           aria-labelledby="landing-guide-title"
         >
           <h2 id="landing-guide-title">From question to conversation.</h2>
-          <ol className="landing-steps">
-            {steps.map(({ icon: Icon, title, description }, index) => (
-              <LandingReveal as="li" key={title} delay={index * 0.09}>
-                <Icon size={25} strokeWidth={1.55} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </LandingReveal>
+          <ol className="landing-steps" role="list">
+            {steps.map(({ icon: Icon, title, description }) => (
+              <LandingJourneyStep
+                key={title}
+                icon={<Icon size={40} strokeWidth={1.35} aria-hidden="true" />}
+                title={title}
+                description={description}
+              />
             ))}
           </ol>
         </section>
@@ -119,7 +121,7 @@ export default function LandingPage() {
               Browse mentor profiles
             </Link>
           </div>
-          <LandingReveal as="figure" className="landing-ticket">
+          <LandingTicket>
             <Image
               src="/landing/session-ticket.webp"
               width={1176}
@@ -128,7 +130,7 @@ export default function LandingPage() {
               unoptimized
             />
             <figcaption>A completed sample session in Nexus.</figcaption>
-          </LandingReveal>
+          </LandingTicket>
         </section>
 
         <section

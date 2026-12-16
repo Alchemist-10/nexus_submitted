@@ -7,8 +7,15 @@ import {
   LandingMotion,
   LandingTicket,
 } from "@/components/landing-motion";
+import { StudioIllustration } from "@/components/studio-illustration";
 import "./community-drafting.css";
 import "./landing.css";
+
+// Fixed avatar variants preserve the artwork's two illustrated portraits.
+const studioPeople = [
+  { id: "illustration-student", name: "Student", variant: 19104 },
+  { id: "illustration-mentor", name: "Mentor", variant: 4365 },
+];
 
 const steps = [
   {
@@ -35,33 +42,7 @@ export default function LandingPage() {
   return (
     <LandingMotion>
       <div className="landing">
-        <LandingHero
-          preview={
-            <>
-              <div className="landing-preview-frame">
-                <div className="landing-preview-bar" aria-hidden="true">
-                  <span>
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span>nexus / community</span>
-                </div>
-                <Image
-                  src="/landing/community-preview.webp"
-                  width={1440}
-                  height={768}
-                  alt="Nexus Community in dark mode, showing topic filters, a learning request, and suggested mentors"
-                  unoptimized
-                  loading="eager"
-                />
-              </div>
-              <figcaption>
-                Learning requests and mentor discovery in Nexus.
-              </figcaption>
-            </>
-          }
-        >
+        <LandingHero preview={<StudioIllustration people={studioPeople} />}>
           <div className="landing-intro">
             <p className="landing-kicker">
               Mentorship for engineering students

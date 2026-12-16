@@ -5,7 +5,6 @@ import { CursorDrafting } from "@/components/cursor-drafting";
 import { FeedPostActions } from "@/components/feed-post-actions";
 import { FeedSortTabs } from "@/components/feed-sort-tabs";
 import { HomeSessionPreview } from "@/components/home-session-preview";
-import { StudioIllustration } from "@/components/studio-illustration";
 import { MentorRating } from "@/components/mentor-rating";
 import { listMentors } from "@/features/mentorship/queries";
 import { expertiseLabel } from "@/features/mentorship/presentation";
@@ -105,14 +104,6 @@ export default async function CommunityPage({
             Your first introduction with each mentor is free.
           </span>
         </div>
-        <StudioIllustration
-          people={mentors.slice(0, 2).map((m) => ({
-            id: m.user_id,
-            name: m.profile?.full_name || "Nexus mentor",
-            path: m.profile?.avatar_path,
-            variant: m.profile?.avatar_variant,
-          }))}
-        />
       </section>
       <div className="studio-running-line">
         <span>A little guidance goes a long way.</span>

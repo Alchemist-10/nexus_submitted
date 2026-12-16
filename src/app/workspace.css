@@ -285,12 +285,7 @@ body {
   font-size: 12px;
 }
 
-/* A native diagram, not a stock hero illustration. */
 .studio-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 32px;
   padding: 42px 0 35px;
 }
 .studio-hero-copy {
@@ -360,6 +355,7 @@ body {
   letter-spacing: 0.6px;
   color: var(--ink);
 }
+/* Mentorship diagram */
 .studio-illustration {
   width: 100%;
   max-width: 600px;
@@ -1690,9 +1686,6 @@ select {
     gap: 6px;
     margin: 0;
   }
-  .studio-hero {
-    gap: 20px;
-  }
   .directory-intro-note {
     padding: 18px;
   }
@@ -1787,9 +1780,7 @@ select {
     padding: 19px;
   }
   .studio-hero {
-    grid-template-columns: minmax(0, 1fr);
     padding: 30px 0 28px;
-    gap: 20px;
   }
   .studio-hero h1 {
     font-size: clamp(30px, 8.4vw, 48px);
@@ -1809,9 +1800,6 @@ select {
   }
   .studio-hero-personal {
     padding: 26px 0 24px;
-  }
-  .studio-hero-personal .studio-illustration {
-    display: none;
   }
   .studio-hero .button-row {
     gap: 12px 17px;

@@ -8,10 +8,10 @@ export function NavLinks({ signedIn }: { signedIn: boolean }) {
   const pathname = usePathname();
   const links = [
     {
-      href: "/",
+      href: "/community",
       label: "Community",
       icon: MessagesSquare,
-      active: pathname === "/" || pathname.startsWith("/posts"),
+      active: pathname === "/community" || pathname.startsWith("/posts"),
     },
     {
       href: "/mentors",

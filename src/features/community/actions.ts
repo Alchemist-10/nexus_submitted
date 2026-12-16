@@ -72,7 +72,7 @@ export async function createPost(
         "We could not publish your request. Your text is still here; please try again.",
     };
   }
-  revalidatePath("/");
+  revalidatePath("/community");
   redirect(`/posts/${parsed.data.id}`);
 }
 export async function addAnswer(
@@ -180,8 +180,8 @@ export async function deleteContent(
     if (error) return { error: "Deletion failed. Please try again." };
     if (data.image_paths.length)
       await db.storage.from("post-images").remove(data.image_paths);
-    revalidatePath("/");
-    redirect("/");
+    revalidatePath("/community");
+    redirect("/community");
   }
   const { error } = await db
     .from("community_answers")

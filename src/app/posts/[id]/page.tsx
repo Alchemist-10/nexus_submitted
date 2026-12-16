@@ -31,7 +31,7 @@ export default async function PostPage({
   const owner = user?.id === post.author_id;
   return (
     <div className="shell page-space">
-      <Link className="text-link" href="/">
+      <Link className="text-link" href="/community">
         <ArrowLeft size={16} />
         Community
       </Link>
@@ -63,7 +63,10 @@ export default async function PostPage({
             <h1>{post.title}</h1>
             <div className="tags">
               {post.tags.map((tag) => (
-                <Link href={`/?topic=${tag}`} key={tag}>
+                <Link
+                  href={`/community?topic=${encodeURIComponent(tag)}`}
+                  key={tag}
+                >
                   {topics[tag as Topic] || tag}
                 </Link>
               ))}

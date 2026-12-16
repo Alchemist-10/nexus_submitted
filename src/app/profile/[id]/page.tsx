@@ -46,7 +46,7 @@ export default async function MemberPage({
         <span className="eyebrow">
           {own ? "YOUR CORNER OF NEXUS" : "COMMUNITY PROFILE"}
         </span>
-        <Link className="text-link" href="/">
+        <Link className="text-link" href="/community">
           Back to community <ArrowUpRight size={14} />
         </Link>
       </div>
@@ -166,7 +166,10 @@ export default async function MemberPage({
                   <p className="feed-excerpt">{post.stuck_on}</p>
                   <div className="tags">
                     {post.tags.map((t) => (
-                      <Link key={t} href={`/?topic=${t}`}>
+                      <Link
+                        key={t}
+                        href={`/community?topic=${encodeURIComponent(t)}`}
+                      >
                         {topics[t as Topic] || t}
                       </Link>
                     ))}
@@ -236,7 +239,7 @@ export default async function MemberPage({
                   ? "Share your approach on a community question to get started."
                   : "This member has not contributed an explanation."}
               </p>
-              <Link className="text-link" href="/">
+              <Link className="text-link" href="/community">
                 Explore the community <ArrowUpRight size={14} />
               </Link>
             </div>

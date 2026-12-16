@@ -7,7 +7,7 @@ export default async function NewPostPage() {
   await requireUser();
   return (
     <div className="shell page-space narrow">
-      <Link className="text-link" href="/">
+      <Link className="text-link" href="/community">
         <ArrowLeft size={16} />
         Back to community
       </Link>

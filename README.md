@@ -32,6 +32,20 @@ Each student receives **one free introductory call per mentor**. Completing that
 
 Captured from the deployed application in high resolution: **2880px-wide desktop views** and a **2940px-wide meeting-ticket close-up**. The private views use a sample student account; session, payment, and rating records are portfolio test data. [Capture details](docs/screenshots/README.md).
 
+### Landing page
+
+The hero connects a student's coding question to a one-to-one conversation with a mentor.
+
+**Light mode**
+
+[![Nexus landing page in light mode with burgundy typography and an illustration linking a code notebook to two portraits and a video call](docs/screenshots/landing-light.png)](docs/screenshots/landing-light.png)
+
+**Dark mode**
+
+[![Nexus landing page in dark mode with pink drafting lines around the mentorship illustration](docs/screenshots/landing-dark.png)](docs/screenshots/landing-dark.png)
+
+### Inside Nexus
+
 **Community workspace · dark mode** — floating shapes and contour lines follow the cursor above and alongside the searchable feed, post cards, and mentor discovery panel.
 
 [![Dark-mode Nexus Community page with floating rings, geometric shapes, and contour lines framing the hero and learning requests](docs/screenshots/community-dark.png)](docs/screenshots/community-dark.png)
